@@ -55,13 +55,21 @@ def send_email(sender, password, server, port, recipient, subject, body):
 
 def main():
     try:
-        recipient = os.environ.get("EMAIL_TARGET")
+        # Ask user for the recipient email
+        recipient = input("لطفاً آدرس ایمیل گیرنده را وارد کنید: ").strip()
         if not recipient:
-            print("Secret لازم: EMAIL_TARGET")
+            print("آدرس ایمیل گیرنده لازم است.")
             sys.exit(1)
 
-        subject = "ISS Notification"
-        body = "پیام تست ارسال از GitHub Actions"
+        subject = input("موضوع ایمیل را وارد کنید: ").strip() or "پیام تست"
+        print("متن پیام را وارد کنید (برای پایان یک خط خالی بزنید):")
+        lines = []
+        while True:
+            line = input()
+            if line == "":
+                break
+            lines.append(line)
+        body = "\n".join(lines) or "سلام! این یک ایمیل تست است."
 
         sender, password, server, port = get_smtp_settings()
         send_email(sender, password, server, port, recipient, subject, body)

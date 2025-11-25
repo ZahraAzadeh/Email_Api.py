@@ -2,6 +2,11 @@ name: Send Email Test
 
 on:
   workflow_dispatch:
+    inputs:
+      recipient_email:
+        description: 'Recipient email address'
+        required: false
+        default: 'shirinshadino.ir@gmail.com'
 
 jobs:
   send_email:
@@ -21,10 +26,11 @@ jobs:
         pip install --upgrade pip
 
     - name: Run Python email script
-      run: python3 send_email.py
+      run: |
+        echo "${{ github.event.inputs.recipient_email }}" > recipient.txt
+        python3 send_email.py < recipient.txt
       env:
         SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
         SMTP_PASS: ${{ secrets.SMTP_PASS }}
         SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
         SMTP_PORT: ${{ secrets.SMTP_PORT }}
-        EMAIL_TARGET: ${{ secrets.EMAIL_TARGET }}
